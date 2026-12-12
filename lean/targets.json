@@ -31,8 +31,8 @@
         "locator": "Additional Note dated 23 August 1915 to On Dirichlet’s Divisor Problem, p. 25, equation (10), first assertion.",
         "path": "README.md",
         "prior_credit": "Dirichlet established the main terms and the square-root error bound. Hardy proved oscillation at the quarter-power scale and proposed the upper bound recorded here. Li and Yang improved Huxley’s upper exponent in 2023. The November and December 2026 preprints by Xiangyu Wang and Xiyu Hu give further upper bounds. Skyler Niedzielski formalized Dirichlet’s upper bound and Hardy’s lower obstruction in Lean.",
-        "revision": "4879d27f313bcd89720cb745d42f9a11b25ed9ce",
-        "sha256": "4b6d66dd4a0e1a679f85b4a2ef4158c6a657ce5084d138c8c949af90e27c4b3d"
+        "revision": "9a0da8a7f542cefa2935bca699df773bc0bdee5f",
+        "sha256": "949bc8cd71104a31e227e2103b99cf8a1e6605745a969efdc44b97e435f00558"
       },
       "state": "preparing",
       "target_digest": "39e9afcbd3132f1f13a5a2b60be6efea83c4d39250da077ef7042e8f1f829aea"
