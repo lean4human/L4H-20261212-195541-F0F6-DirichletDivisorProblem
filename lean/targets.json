@@ -24,6 +24,30 @@
           "value": "这个目标刻画双曲线下正整数格点计数的逐点误差所能达到的最优幂指数，并为验证哈代猜想的证明或否证提供精确的 Lean 命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum includes its upper endpoint at each integer cutoff, and x = 1 has a single summand. Restricting a real tail to x ≥ 1 preserves the eventual bound. The strict tolerance condition leaves ε = 0 outside that assertion.",
+        "correspondence": {
+          "conclusion": "For each real ε > 0 there exist real C > 0 and T ≥ 1 such that for every real x ≥ T the absolute divisor error is at most C times x^(1/4 + ε).",
+          "correspondence": "The floor through the inclusive natural interval represents the exact summation domain. The error expression subtracts the two original terms in ℝ, and IsBigO at the real atTop filter expresses the stated asymptotic estimate with its witnesses inside the ε binder.",
+          "definitions": "Hardy’s page 1 equations (1.11) and (1.12) specify the inclusive sum of positive-divisor counts, the main term x log x, and the linear term with coefficient 2γ − 1. The local Lean definitions evaluate those same quantities on the real tail.",
+          "hypotheses": "The divisor count is used for positive integer indices, and the limit uses real x ≥ 1. The only hypothesis of each bound is that the fixed real tolerance ε is positive.",
+          "reviewer": "site-review-zIdciqDCt_Lq5QR_cTG_p5eTnFGaBNT4CqYOyS458RA",
+          "scope": "This proposition captures Hardy’s first assertion in equation (10). The other assertion in that equation is for generalized divisor errors, and the neighboring estimates (11)–(12) concern averages. The lower obstruction and published or preprint upper bounds serve as prior results.",
+          "source_statement": "The first assertion in equation (10) on page 25 of G. H. Hardy’s On Dirichlet’s Divisor Problem proposes Δ(x) = O(x^(1/4 + ε)) for every positive ε. The Additional Note is dated 23 August 1915 on page 21, and the DOI metadata dates the journal volume to 1917. https://doi.org/10.1112/plms/s2-15.1.1"
+        },
+        "dependencies": "The target uses Mathlib’s floor, finite intervals and divisor counts, real logarithm, Euler–Mascheroni constant, real powers, and asymptotics. The corresponding research-open declaration in fixed Formal Conjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b is a statement for comparison. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/DirichletDivisorProblem.lean#L52-L82",
+        "domains": "The variable x and the tolerance ε have type ℝ, the summation indices and their divisors have type ℕ, and the counting values are cast to ℝ before subtraction and comparison.",
+        "evidence": {
+          "audit_sha256": "2102af812c977a42819ac8618753ebd9b280a2572beef254ef58c97d140a5ef1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "43e23e0be334e8226481ffa26581e526c34839e95e728c53992de8938b3c1e68"
+        },
+        "nonvacuity": "The positive tolerances approach zero, and every admissible real tail contains arbitrarily large inputs. A failure for one positive tolerance on all real tails disproves the proposition.",
+        "preparer": "site-publication-9a0da8a7f542cefa2935bca699df773bc0bdee5f",
+        "reviewer": "site-review-zIdciqDCt_Lq5QR_cTG_p5eTnFGaBNT4CqYOyS458RA",
+        "source_sha256": "949bc8cd71104a31e227e2103b99cf8a1e6605745a969efdc44b97e435f00558",
+        "target_digest": "39e9afcbd3132f1f13a5a2b60be6efea83c4d39250da077ef7042e8f1f829aea"
+      },
       "source": {
         "authors": [
           "Godfrey Harold Hardy"
@@ -34,7 +58,7 @@
         "revision": "9a0da8a7f542cefa2935bca699df773bc0bdee5f",
         "sha256": "949bc8cd71104a31e227e2103b99cf8a1e6605745a969efdc44b97e435f00558"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39e9afcbd3132f1f13a5a2b60be6efea83c4d39250da077ef7042e8f1f829aea"
     }
   }
