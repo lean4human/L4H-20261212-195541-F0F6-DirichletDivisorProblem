@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $d(n)$ be the number of its positive divisors. For real $x\\ge 1$, let\n$$\nD(x)=\\sum_{1\\le n\\le x}d(n),\n\\qquad\n\\Delta(x)=D(x)-x\\log x-(2\\gamma-1)x,\n$$\nwhere $\\log$ is the natural logarithm and $\\gamma$ is the Euler–Mascheroni constant. The sum includes $n=x$ when $x$ is an integer.",
+      "id": "divisor-sum",
+      "lean_fragment": "let divisorSummatory : ℝ → ℝ := fun x =>\n  Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x)) (fun n => (n.divisors.card : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD(x)=\\sum_{1\\le n\\le x}d(n),\n\\qquad\n\\Delta(x)=D(x)-x\\log x-(2\\gamma-1)x,\n$$\nwhere $\\log$ is the natural logarithm and $\\gamma$ is the Euler–Mascheroni constant.",
+      "id": "main-terms",
+      "lean_fragment": "let divisorError : ℝ → ℝ := fun x =>\n  divisorSummatory x - x * Real.log x - (2 * Real.eulerMascheroniConstant - 1) * x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every real $\\varepsilon>0$?",
+      "id": "positive-real-tolerance",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the divisor summatory error satisfy\n$$\n\\Delta(x)=O_\\varepsilon\\!\\left(x^{1/4+\\varepsilon}\\right)\n\\qquad (x\\to+\\infty)\n$$",
+      "id": "real-pointwise-limit",
+      "lean_fragment": "Asymptotics.IsBigO Filter.atTop divisorError\n    (fun x : ℝ => Real.rpow x ((1 : ℝ) / 4 + ε))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed $\\varepsilon>0$, the implied constant and the threshold for $x$ may depend on $\\varepsilon$.",
+      "id": "constant-and-threshold",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  Asymptotics.IsBigO Filter.atTop divisorError\n    (fun x : ℝ => Real.rpow x ((1 : ℝ) / 4 + ε))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a0da8a7f542cefa2935bca699df773bc0bdee5f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement asks whether the absolute error has an eventual pointwise bound for every exponent larger than one quarter. A proof or disproof of this proposition answers Hardy’s conjecture for the ordinary divisor sum.",
+      "credit": "Dirichlet found the main terms and the square root error bound. Hardy proved oscillation at the quarter power scale and conjectured the upper estimate. Huxley, Li and Yang, and the preprints of Xiangyu Wang and Xiyu Hu give successive upper estimates. Skyler Niedzielski formalized Dirichlet’s upper bound and Hardy’s obstruction to a smaller exponent.",
+      "motivation": "Counting positive integer pairs below a hyperbola is equivalent to summing the numbers of divisors up to a cutoff. The problem asks how much this count can deviate from its main terms as the cutoff grows.",
+      "statement": "Does the divisor summatory error satisfy\n$$\n\\Delta(x)=O_\\varepsilon\\!\\left(x^{1/4+\\varepsilon}\\right)\n\\qquad (x\\to+\\infty)\n$$\nfor every real $\\varepsilon>0$?",
+      "title": "Dirichlet’s Divisor Problem"
+    },
+    "zh": {
+      "contribution": "Lean 命题询问实数上限充分大时，误差的绝对值能否由上限的某个幂次乘以常数来控制。幂指数取四分之一加任意正容差。证明或否证这个命题即可回答哈代对通常除数求和提出的猜想。",
+      "credit": "狄利克雷得到了主项和平方根误差上界。哈代证明了四分之一次幂尺度的振荡，并提出这个上界猜想。赫胥黎、Xiaochun Li 与 Xuerui Yang 的论文，以及 Xiangyu Wang 和 Xiyu Hu 的预印本先后给出更好的上界。Skyler Niedzielski 在 Lean 中形式化了狄利克雷的上界及哈代对更小指数的限制。",
+      "motivation": "双曲线下的正整数点数等于截至给定上限的约数个数之和。这道题问的是，随着上限增大，实际点数与主项之差可以有多大。",
+      "statement": "对每个实数 $\\varepsilon>0$，除数求和的误差项是否都满足下面的上界？\n$$\n\\Delta(x)=O_\\varepsilon\\!\\left(x^{1/4+\\varepsilon}\\right)\n\\qquad (x\\to+\\infty)?\n$$",
+      "title": "狄利克雷除数问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-195541-F0F6-DirichletDivisorProblem",
+  "review_scope": {
+    "boundary_cases": "The sum includes its upper endpoint at each integer cutoff, and x = 1 has a single summand. Restricting a real tail to x ≥ 1 preserves the eventual bound. The strict tolerance condition leaves ε = 0 outside that assertion.",
+    "correspondence": {
+      "conclusion": "For each real ε > 0 there exist real C > 0 and T ≥ 1 such that for every real x ≥ T the absolute divisor error is at most C times x^(1/4 + ε).",
+      "correspondence": "The floor through the inclusive natural interval represents the exact summation domain. The error expression subtracts the two original terms in ℝ, and IsBigO at the real atTop filter expresses the stated asymptotic estimate with its witnesses inside the ε binder.",
+      "definitions": "Hardy’s page 1 equations (1.11) and (1.12) specify the inclusive sum of positive-divisor counts, the main term x log x, and the linear term with coefficient 2γ − 1. The local Lean definitions evaluate those same quantities on the real tail.",
+      "hypotheses": "The divisor count is used for positive integer indices, and the limit uses real x ≥ 1. The only hypothesis of each bound is that the fixed real tolerance ε is positive.",
+      "reviewer": "site-review-zIdciqDCt_Lq5QR_cTG_p5eTnFGaBNT4CqYOyS458RA",
+      "scope": "This proposition captures Hardy’s first assertion in equation (10). The other assertion in that equation is for generalized divisor errors, and the neighboring estimates (11)–(12) concern averages. The lower obstruction and published or preprint upper bounds serve as prior results.",
+      "source_statement": "The first assertion in equation (10) on page 25 of G. H. Hardy’s On Dirichlet’s Divisor Problem proposes Δ(x) = O(x^(1/4 + ε)) for every positive ε. The Additional Note is dated 23 August 1915 on page 21, and the DOI metadata dates the journal volume to 1917. https://doi.org/10.1112/plms/s2-15.1.1"
+    },
+    "dependencies": "The target uses Mathlib’s floor, finite intervals and divisor counts, real logarithm, Euler–Mascheroni constant, real powers, and asymptotics. The corresponding research-open declaration in fixed Formal Conjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b is a statement for comparison. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/DirichletDivisorProblem.lean#L52-L82",
+    "domains": "The variable x and the tolerance ε have type ℝ, the summation indices and their divisors have type ℕ, and the counting values are cast to ℝ before subtraction and comparison.",
+    "nonvacuity": "The positive tolerances approach zero, and every admissible real tail contains arbitrarily large inputs. A failure for one positive tolerance on all real tails disproves the proposition.",
+    "preparer": "site-publication-9a0da8a7f542cefa2935bca699df773bc0bdee5f",
+    "reviewer": "site-review-zIdciqDCt_Lq5QR_cTG_p5eTnFGaBNT4CqYOyS458RA",
+    "source_sha256": "949bc8cd71104a31e227e2103b99cf8a1e6605745a969efdc44b97e435f00558",
+    "target_digest": "39e9afcbd3132f1f13a5a2b60be6efea83c4d39250da077ef7042e8f1f829aea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Godfrey Harold Hardy"
+    ],
+    "locator": "Additional Note dated 23 August 1915 to On Dirichlet’s Divisor Problem, p. 25, equation (10), first assertion.",
+    "path": "README.md",
+    "prior_credit": "Dirichlet established the main terms and the square-root error bound. Hardy proved oscillation at the quarter-power scale and proposed the upper bound recorded here. Li and Yang improved Huxley’s upper exponent in 2023. The November and December 2026 preprints by Xiangyu Wang and Xiyu Hu give further upper bounds. Skyler Niedzielski formalized Dirichlet’s upper bound and Hardy’s lower obstruction in Lean.",
+    "revision": "9a0da8a7f542cefa2935bca699df773bc0bdee5f",
+    "sha256": "949bc8cd71104a31e227e2103b99cf8a1e6605745a969efdc44b97e435f00558"
+  },
+  "source_digest": "949bc8cd71104a31e227e2103b99cf8a1e6605745a969efdc44b97e435f00558",
+  "sources": {
+    "README.md": {
+      "sha256": "949bc8cd71104a31e227e2103b99cf8a1e6605745a969efdc44b97e435f00558"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet divisorSummatory : ℝ → ℝ := fun x =>\n  Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x)) (fun n => (n.divisors.card : ℝ))\nlet divisorError : ℝ → ℝ := fun x =>\n  divisorSummatory x - x * Real.log x - (2 * Real.eulerMascheroniConstant - 1) * x\n∀ ε : ℝ, 0 < ε →\n  Asymptotics.IsBigO Filter.atTop divisorError\n    (fun x : ℝ => Real.rpow x ((1 : ℝ) / 4 + ε))\n)\n",
+    "state": "preparing",
+    "target_digest": "39e9afcbd3132f1f13a5a2b60be6efea83c4d39250da077ef7042e8f1f829aea"
+  },
+  "target_id": "proposition"
+}

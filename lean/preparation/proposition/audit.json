@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At an integer x = m the term d(m) is included. At a noninteger x the last term is d(⌊x⌋). At x = 1 the sum is 1.",
+      "clause": "divisor-sum",
+      "conclusion": "The finite real sum is Hardy’s D(x) for every real x ≥ 1.",
+      "definitions": "For x ≥ 1 and n in the naturals, n ≤ x is equivalent to n ≤ Nat.floor x after interpreting n as a real. The cardinality of n.divisors counts the positive divisors, and the cast places that count in ℝ.",
+      "dependencies": "The expression uses Mathlib’s Nat.floor, Finset.Icc, Nat.divisors, cardinality, and the natural-to-real cast.",
+      "hypotheses": "The lower endpoint 1 ensures that every term uses a positive natural number, and the eventual real inequality allows the threshold to be at least 1.",
+      "nonvacuity": "For x ≥ 1 the index set always contains 1 and its summand is 1.",
+      "quantifiers": "For each real x in the source domain, the sum ranges over every positive integer n with n ≤ x.",
+      "scope_and_credit": "Hardy credits Dirichlet for the divisor summatory asymptotic and defines d(n) and D(x) on page 1 in section 1.1 and equation (1.11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 1 the logarithmic term vanishes and Δ(1) equals 2 − 2γ. At integer jumps the two main terms stay continuous.",
+      "clause": "main-terms",
+      "conclusion": "Subtracting x log x and (2γ − 1)x from D(x) gives exactly the Δ(x) defined by rearranging Hardy’s equation (1.12).",
+      "definitions": "Real.log gives the natural logarithm on positive reals. Real.eulerMascheroniConstant is the limit of Hₙ minus log n as n tends to infinity, and the linear term has coefficient 2γ − 1.",
+      "dependencies": "The definition depends on the preceding inclusive divisor sum and Mathlib’s real natural logarithm and Euler–Mascheroni constant.",
+      "hypotheses": "The source works with x ≥ 1, so the logarithm is evaluated on positive arguments throughout the domain relevant to the comparison.",
+      "nonvacuity": "The centre of the comparison is fixed by the specified main terms before the tolerance, big-O constant, and threshold are chosen.",
+      "quantifiers": "The same main terms are subtracted for every real x ≥ 1 and for every choice of the tolerance in the eventual bound.",
+      "scope_and_credit": "Hardy’s page 1 equations (1.11)–(1.13) record Dirichlet’s two main terms and the square-root upper bound for this same error.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ε = 0 the antecedent is false, so the closed proposition imposes no estimate at the exact quarter-power endpoint.",
+      "clause": "positive-real-tolerance",
+      "conclusion": "For each admissible ε the proposition requires the corresponding big-O estimate with exponent 1/4 + ε.",
+      "definitions": "The letter ε denotes the real addition to the base exponent 1/4, with strict positivity expressed by 0 < ε.",
+      "dependencies": "The tolerance uses the ordinary ordering on ℝ, and the ensuing big-O proposition is evaluated separately within each positive ε instance.",
+      "hypotheses": "Every positive real ε is admissible, including arbitrarily small positive values.",
+      "nonvacuity": "Positive tolerances exist at every positive scale, and any one positive tolerance at which the bound fails on every tail negates the universal assertion.",
+      "quantifiers": "The outer binder ranges over every real ε, and its implication requires the estimate for each ε satisfying 0 < ε.",
+      "scope_and_credit": "The line immediately below equation (10) on Hardy’s page 25 says “for every positive ε” and applies to the conjectured divisor estimate in its first assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every sufficiently large integer and every sufficiently large noninteger lies in the domain of the asserted eventual bound. The values of the totalized real functions at zero and negative inputs have no effect on this tail.",
+      "clause": "real-pointwise-limit",
+      "conclusion": "The target bounds the absolute value of the divisor error pointwise by a constant multiple of the indicated power throughout that real tail.",
+      "definitions": "The real division (1 : ℝ) / 4 gives one quarter. For positive real x, Real.rpow x ((1 : ℝ) / 4 + ε) is the positive real power x raised to 1/4 + ε.",
+      "dependencies": "Mathlib’s IsBigO uses real norms, which are absolute values, and Filter.atTop on ℝ makes an eventual inequality equivalent to an inequality on some upper tail.",
+      "hypotheses": "The chosen real tail can begin at a threshold at least 1, where the comparison power is positive and the stated divisor error is defined.",
+      "nonvacuity": "The real atTop filter is proper and its tails contain arbitrarily large real inputs, so the eventual inequality can be falsified by violations arbitrarily far out.",
+      "quantifiers": "For a fixed positive ε, the inequality must hold for every real x in some tail extending to positive infinity.",
+      "scope_and_credit": "Hardy’s first assertion of equation (10) specifies this pointwise estimate for Δ(x). The second assertion concerns Δₖ(x), and equations (11) and (12) give averaged estimates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Increasing the constant or increasing the threshold preserves the relevant inequality. The estimate may have different witnesses for arbitrarily close positive tolerances.",
+      "clause": "constant-and-threshold",
+      "conclusion": "The quantifier order realizes the frozen subscript ε by permitting separate witnesses for each positive tolerance in Hardy’s assertion.",
+      "definitions": "IsBigO at the chosen filter provides a real constant and an eventual norm inequality. A constant may be enlarged to make it positive and a real tail threshold may be enlarged to reach 1.",
+      "dependencies": "The witness order follows by expanding Mathlib’s isBigO_iff and the eventual quantifier on the real atTop filter.",
+      "hypotheses": "Once ε is fixed, the constant and threshold are fixed before quantifying over the inputs in the tail.",
+      "nonvacuity": "To negate the bound it suffices to find one ε > 0 for which every C > 0 and T ≥ 1 admit a real x ≥ T with |Δ(x)| > C x^(1/4 + ε).",
+      "quantifiers": "For each ε > 0 the witnesses are a real C > 0 and a real T ≥ 1 such that the inequality holds for every real x ≥ T.",
+      "scope_and_credit": "The placement of the witnesses realizes Hardy’s phrase “for every positive ε” in equation (10) as a separate asymptotic estimate for each tolerance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43e23e0be334e8226481ffa26581e526c34839e95e728c53992de8938b3c1e68",
+  "repository": "lean4human/L4H-20261212-195541-F0F6-DirichletDivisorProblem",
+  "reviewer_operation": "site-review-zIdciqDCt_Lq5QR_cTG_p5eTnFGaBNT4CqYOyS458RA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hardy’s Additional Note begins on page 21 with the date 23 August 1915. On page 25 he introduces equation (10) with “It is highly probable, in the light of all that is now known, that” and follows its two assertions with “for every positive ε.” The DOI record for the Proceedings of the London Mathematical Society, series 2, volume 15, pages 1–25, gives publication year 1917. The target is precisely the first assertion, using D and Δ from page 1, equations (1.11) and (1.12). A proof supplies the bound for every positive tolerance, and a disproof supplies a tolerance with arbitrarily large real violations for each candidate constant. https://doi.org/10.1112/plms/s2-15.1.1\n\nDirichlet’s bound in equation (1.13) is O(x^(1/2)). Hardy’s page 3 equations (1.16)–(1.161) give both signs of oscillation on the x^(1/4) scale along unbounded inputs. For any θ < 1/4 the ratio x^(1/4)/x^θ tends to infinity, so the signed oscillations rule out O(x^θ). Lamzouri’s arXiv:2605.21476v1, Theorem 1.1, equation (1.3), gives a positive oscillation with an additional factor (log x)^(1/4) times a positive power of log log x. This also rules out O(x^(1/4)), and those logarithmic factors grow slower than x^ε for every ε > 0. https://arxiv.org/html/2605.21476v1#S1.Thmthm1\n\nHuxley’s 2003 upper exponent is 131/416 with a logarithmic factor. Li and Yang’s arXiv:2308.14859v2, Theorem 1.2 and Definition 1.1, give Oε(x^(θ* + ε)) for the same Δ from their equation (1.2), with θ* = 0.3144831759741… . Xiangyu Wang’s November 2026 preprint arXiv:2611.41762v1, Theorem 1.3 and section 4.7, gives Oε(x^(293/940 + ε)) for real x ≥ 4. Xiyu Hu’s December 2026 preprint arXiv:2612.02554v1, equation (II.1.2), Theorem II.1.2 and section II.9, gives Oε(x^(295/949 + ε)) for real x ≥ 4. Wang’s section 4.7 also transfers the reciprocal-sum result of Cen, Gao, Zhang and Zhang to give the divisor exponent 209/670. Hu’s Theorem II.1.1 gives the intermediate exponent 34/109. Hu’s main exponent is approximately 0.3108535300 and is the smallest of those checked. It yields the frozen estimate for a tolerance strictly larger than 295/949 − 1/4 by spending the remaining positive slack in Hu’s theorem. Section II.1 of Hu’s preprint still describes the quarter-power question as open. https://doi.org/10.1112/s0024611503014485 https://arxiv.org/html/2308.14859v2#S1.Thmtheorem2 https://arxiv.org/html/2611.41762v1#S1.Thmtheorem3 https://arxiv.org/html/2612.02554v1#S1.Thmtheorem2\n\nThe fixed Formal Conjectures declaration agrees with the target’s real domain, error term, and tolerance quantifier, with the research proposition left as a placeholder. Skyler Niedzielski’s Palomar version 1 registers proofs of the square-root upper bound and the obstruction to little-o at exponent 1/4. Both are partial results for the frozen question. KaTeX 0.19.1 rendered all 26 math spans across the two statements and sets of assumptions, and the mathematical markup agreed across languages. https://data.palomar-registry.org/entries/PALOMAR-2026-12-05-000072-v1.json",
+  "source_digest": "949bc8cd71104a31e227e2103b99cf8a1e6605745a969efdc44b97e435f00558",
+  "target_id": "proposition"
+}
